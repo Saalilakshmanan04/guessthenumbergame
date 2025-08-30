@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+</head>
+<body>
+    <h1>Guess the Number</h1>
+    <input type="text" placeholder="Enter any number" id="inputbox">
+    <button id="btn" onclick="checkthenumber()">Check</button>
+    <p id="result">You are Right/Wrong</p>
+    <p id="guesscount">Available Guesses:3</p>
+</body>
+<script>
+    //selecting elements
+    var inputbox=document.getElementById("inputbox");
+    var result=document.getElementById("result");
+    var guesscount=document.getElementById("guesscount");
+    var noofguess=3;
+    //generate random number from 1 to 5
+    var randomnumber=Math.floor(Math.random()*10)+1;
+    if(randomnumber>5){
+        randomnumber=randomnumber-5;
+    }
+
+
+    //event handler function
+    function checkthenumber(){
+        if(inputbox.value==randomnumber){
+            alert("Congratulations! you got it right");
+            result.textContent="You are right!"
+        }
+        else{
+            noofguess=noofguess-1;
+            if(noofguess==0){
+                alert("You lost the game");
+            }
+            guesscount.textContent="Available Guess:"+noofguess;
+            result.textContent="You are wrong!";
+        }
+    }
+</script>
+</html>
